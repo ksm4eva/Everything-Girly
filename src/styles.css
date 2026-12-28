@@ -6,6 +6,7 @@
 :root {
   /* Palette: vibrant pink background with deep wine burgundy accents */
   --bg: #f86aa5;
+  --header-bg: #e65164;
   --surface: #ffe6f0;
   --surface-tinted: #f5599a;
   --surface-dark: #4a1220;
@@ -93,7 +94,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(248, 106, 165, 0.92);
+  background: color-mix(in srgb, var(--header-bg) 92%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -1446,7 +1447,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
  .hero-exact-inner { padding-top: 8rem; }
 }
 /* Cover the non-interactive header artwork in the imported photograph. */
-.site-header-home { background: var(--bg); }
+.site-header-home { background: var(--header-bg); }
 @theme inline {
  --color-background: var(--background); --color-foreground: var(--foreground);
  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
