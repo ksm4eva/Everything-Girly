@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Storefront architecture
+- Keep TanStack routes and shared storefront UI under src/components/storefront; preserve the imported catalog and artwork so migration changes do not redesign the store.
+- All browser persistence goes through src/lib/store-storage.ts so it can later move to Lovable Cloud without changing the shopping screens.

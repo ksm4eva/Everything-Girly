@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Six HTML pages, shared CSS and JavaScript",
+    "outcome": "Port into TanStack while retaining original presentation",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "No database code or schema detected",
+    "outcome": "No schema migration required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "Eight bundled catalog products and two explicit demo orders",
+    "outcome": "Preserve bundled public catalog and demo data",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "Account buttons only display demo notices; no auth provider",
+    "outcome": "Preserved original unconnected demo account; no existing user authentication integration detected.",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "authorization",
+    "source": "No private data or protected routes",
+    "outcome": "No existing access boundaries to migrate",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "assets/hero-bg.jpg",
+    "outcome": "Preserve original image through Lovable Assets",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "Google Fonts stylesheet only",
+    "outcome": "Retain typography; no payment, email, AI or analytics calls detected",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Six static HTML page paths",
+    "outcome": "Preserve original .html paths plus home URL",
+    "status": "verified",
+    "next_action": ""
+  },
+  {
+    "capability": "callbacks",
+    "source": "No callback call sites",
+    "outcome": "None detected",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "webhooks",
+    "source": "No webhook call sites",
+    "outcome": "None detected",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "No scheduled jobs",
+    "outcome": "None detected",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "No environment variables or provider credential references",
+    "outcome": "None required",
+    "status": "not_applicable",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "No production URL provided",
+    "outcome": "Preview only; publishing awaits user",
+    "status": "pending",
+    "next_action": "Publish when ready"
+  },
+  {
+    "capability": "verification",
+    "source": "Original frontend-only prototype",
+    "outcome": "Browser checks passed for six pages, legacy URL redirect, filtering, cart CRUD/totals/persistence, wishlist, pickup, tracking, newsletter and account demo notices; four unit tests passed; build OK.",
+    "status": "verified",
+    "next_action": ""
+  }
+]
