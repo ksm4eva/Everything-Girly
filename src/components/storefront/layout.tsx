@@ -5,12 +5,12 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { catalog } from '@/lib/catalog';
 import { cartTotals, productMoney } from '@/lib/product-money';
 import { useStore } from './store-context';
-const nav = [{to:'/', label:'Home'}, {to:'/categories',label:'Categories'}, {to:'/shop',label:'Shop'}, {to:'/offers',label:'Offers'}, {to:'/track',label:'Track Order'}, {to:'/newsletter',label:'Newsletter'}] as const;
+const nav = [{to:'/', label:'Home'}, {to:'/collections',label:'Collections'}, {to:'/categories',label:'Categories'}, {to:'/shop',label:'Shop'}, {to:'/offers',label:'Offers'}, {to:'/track',label:'Track Order'}, {to:'/newsletter',label:'Newsletter'}] as const;
 export const money = (n: number) => '$' + n.toFixed(2);
 function Brand() { return <Link to="/" className="brand-logo" aria-label="Everything Girly Home"><span className="brand-heart-mark" aria-hidden="true"><svg viewBox="0 0 40 36"><path d="M20 34.2C19.5 34.2 19 34 18.6 33.7C11.3 27.6 2 19.8 2 11.4C2 5.9 6.3 1.8 11.6 1.8C14.8 1.8 17.8 3.3 20 5.9C22.2 3.3 25.2 1.8 28.4 1.8C33.7 1.8 38 5.9 38 11.4C38 19.8 28.7 27.6 21.4 33.7C21 34 20.5 34.2 20 34.2Z" fill="white"/><text x="20" y="21" textAnchor="middle" fontFamily="Georgia, serif" fontSize="13" fontWeight="700" fill="#c90f45">EG</text></svg></span><span className="brand-name">Everything Girly</span></Link>; }
 export function StoreLayout({children}: {children: ReactNode}) {
  const {state, overlay, setOverlay, ready, notice} = useStore();
- const location = useLocation(); const home = location.pathname === '/'; const fashion = location.pathname === '/categories';
+ const location = useLocation(); const home = location.pathname === '/'; const fashion = location.pathname === '/collections';
  const [menu, setMenu] = useState(false); const [search, setSearch] = useState(false); const [query, setQuery] = useState('');
  const count = state.cart.reduce((n,i)=>n+i.qty,0);
  useEffect(()=>{ document.body.classList.toggle('home-page', home); setMenu(false); setOverlay(null); return ()=>{document.body.classList.remove('home-page');}; }, [location.pathname]);
