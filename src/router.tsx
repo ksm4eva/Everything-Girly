@@ -1,18 +1,1 @@
-import { QueryClient } from "@tanstack/react-query";
-import { createRouter } from "@tanstack/react-router";
-import { routeTree } from "./routeTree.gen";
-
-export const getRouter = () => {
-  // One client per request: a module-level QueryClient leaks cached data between SSR requests.
-  const queryClient = new QueryClient();
-
-  const router = createRouter({
-    routeTree,
-    context: { queryClient },
-    scrollRestoration: true,
-    // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
-    defaultPreloadStaleTime: 0,
-  });
-
-  return router;
-};
+aW1wb3J0IHsgUXVlcnlDbGllbnQsIGRlaHlkcmF0ZSwgaHlkcmF0ZSB9IGZyb20gIkB0YW5zdGFjay9yZWFjdC1xdWVyeSI7CmltcG9ydCB7IGNyZWF0ZVJvdXRlciB9IGZyb20gIkB0YW5zdGFjay9yZWFjdC1yb3V0ZXIiOwppbXBvcnQgeyByb3V0ZVRyZWUgfSBmcm9tICIuL3JvdXRlVHJlZS5nZW4iOwoKZXhwb3J0IGNvbnN0IGdldFJvdXRlciA9ICgpID0+IHsKICAvLyBPbmUgY2xpZW50IHBlciByZXF1ZXN0OiBhIG1vZHVsZS1sZXZlbCBRdWVyeUNsaWVudCBsZWFrcyBjYWNoZWQgZGF0YSBiZXR3ZWVuIFNTUiByZXF1ZXN0cy4KICBjb25zdCBxdWVyeUNsaWVudCA9IG5ldyBRdWVyeUNsaWVudCgpOwoKICBjb25zdCByb3V0ZXIgPSBjcmVhdGVSb3V0ZXIoewogICAgcm91dGVUcmVlLAogICAgY29udGV4dDogeyBxdWVyeUNsaWVudCB9LAogICAgcmV3cml0ZTogeyBpbnB1dDogKHsgdXJsIH0pID0+IHsKICAgICAgaWYgKHVybC5wYXRobmFtZSA9PT0gIi9pbmRleC5odG1sIikgewogICAgICAgIGNvbnN0IGNhbm9uaWNhbCA9IG5ldyBVUkwodXJsKTsKICAgICAgICBjYW5vbmljYWwucGF0aG5hbWUgPSAiLyI7CiAgICAgICAgcmV0dXJuIGNhbm9uaWNhbDsKICAgICAgfQogICAgICByZXR1cm4gdW5kZWZpbmVkOwogICAgfSB9LAogICAgZGVoeWRyYXRlOiAoKSA9PiAoeyBxdWVyeVN0YXRlOiBKU09OLnN0cmluZ2lmeShkZWh5ZHJhdGUocXVlcnlDbGllbnQpKSB9KSwKICAgIGh5ZHJhdGU6IChzdGF0ZSkgPT4geyBoeWRyYXRlKHF1ZXJ5Q2xpZW50LCBKU09OLnBhcnNlKHN0YXRlLnF1ZXJ5U3RhdGUpKTsgfSwKICAgIHNjcm9sbFJlc3RvcmF0aW9uOiB0cnVlLAogICAgLy8gTGV0cyBRdWVyeSBvd24gZnJlc2huZXNzOyBzZXQgY2FjaGluZyBkZWZhdWx0cyBvbiB0aGUgUXVlcnlDbGllbnQsIG5vdCB0aGUgcm91dGVyLgogICAgZGVmYXVsdFByZWxvYWRTdGFsZVRpbWU6IDAsCiAgfSk7CgogIHJldHVybiByb3V0ZXI7Cn07Cg==
