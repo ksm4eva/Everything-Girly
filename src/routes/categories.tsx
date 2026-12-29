@@ -1,4 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { CategoriesContent } from '@/components/storefront/content';
+import { CollectionDisplay } from '@/components/storefront/collection-display';
 import { pageHead } from '@/lib/page-head';
-export const Route = createFileRoute('/categories')({ head: () => pageHead('Shop by Category — Everything Girly', 'Explore fashion, beauty, jewelry, bags, skincare and lifestyle collections.'), component: CategoriesContent });
+export const Route = createFileRoute('/categories')({
+ validateSearch: (s: Record<string,unknown>): {category?:string} => ({...(typeof s['category']==='string'?{category:s['category']}:{})}),
+ head: () => pageHead('Collections — Everything Girly', 'Discover Fashion, Care Pack and Decor collections and their products.'),
+ component: Categories,
+});
+function Categories() { return <CollectionDisplay {...Route.useSearch()}/>; }

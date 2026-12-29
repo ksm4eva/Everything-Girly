@@ -1,3 +1,8 @@
+import sabrina from '@/assets/sabrina.asset.json';
+import brielle from '@/assets/brielle.asset.json';
+import naomi from '@/assets/naomi.asset.json';
+
+export type Product = { id: string; name: string; category: string; price: number; rating: string; tag: string; glyph: string; bg: string; currency?: string; size?: string; image?: string };
 /**
  * Scalable Catalog & Configuration Data for Everything Girly.
  * Adding a new category, product, or demo order here automatically updates
@@ -15,6 +20,9 @@ export const catalog = {
   ],
 
   products: [
+    { id: "fashion-sabrina", name: "Sabrina", category: "fashion", price: 220, currency: "GHS", size: "Small", image: sabrina.url, rating: "", tag: "", glyph: "S", bg: "" },
+    { id: "fashion-brielle", name: "Brielle", category: "fashion", price: 205, currency: "GHS", size: "Medium", image: brielle.url, rating: "", tag: "", glyph: "B", bg: "" },
+    { id: "fashion-naomi", name: "Naomi", category: "fashion", price: 235, currency: "GHS", size: "Large", image: naomi.url, rating: "", tag: "", glyph: "N", bg: "" },
     {
       id: "p1",
       name: "Silk Satin Slip Dress",
@@ -95,7 +103,7 @@ export const catalog = {
       glyph: "VB",
       bg: "linear-gradient(145deg, #fae2e0, #edc0bc)"
     }
-  ],
+  ] as Product[],
 
   demoOrders: {
     "EG-1042": {
@@ -115,4 +123,3 @@ export const catalog = {
   }
 };
 
-export type Product = (typeof catalog.products)[number];

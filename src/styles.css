@@ -1454,3 +1454,75 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
  --color-border: var(--border); --color-ring: var(--accent);
  --font-sans: var(--font-sans);
 }
+
+/* Reference collection screen: scoped so the home page stays untouched. */
+:root {
+ --fashion-background: oklch(65% .205 12);
+ --fashion-wave: oklch(75% .17 8);
+ --fashion-card: oklch(81% .13 6);
+ --fashion-white: oklch(100% 0 0);
+ --fashion-button-ink: oklch(53% .21 12);
+ --fashion-shadow: 0 20px 35px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.site-header-fashion { position: absolute; inset: 0 0 auto; background: transparent; border: 0; backdrop-filter: none; }
+.site-header-fashion .header-inner { width: min(80%, 1100px); height: 106px; }
+.site-header-fashion .primary-nav { display: none; }
+.site-header-fashion .brand-name { color: var(--fashion-white); font-size: 26px; }
+.site-header-fashion #header-menu-btn { background: var(--fashion-white); color: var(--fashion-button-ink); border-radius: 12px; width: 42px; height: 42px; box-shadow: none; }
+.site-header-fashion .mobile-page-links { display: block; }
+.fashion-page { position: relative; isolation: isolate; min-height: max(100svh, 768px); background: var(--fashion-background); color: var(--fashion-white); overflow: hidden; }
+.fashion-waves { position: absolute; inset: 0; width: 100%; height: max(768px, 56.2vw); z-index: -1; }
+.fashion-waves path { fill: none; stroke: var(--fashion-wave); stroke-width: 145; opacity: .45; }
+.fashion-waves path:nth-child(even) { stroke-width: 85; opacity: .28; }
+.fashion-shell { width: min(72%, 990px); margin: auto; padding: 102px 0 45px; }
+.fashion-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 30px; text-align: center; margin-bottom: 42px; }
+.fashion-tabs a { font-size: clamp(20px,2vw,28px); font-weight: 800; opacity: .65; transition: opacity .2s, transform .2s; white-space: nowrap; }
+.fashion-tabs a.selected { opacity: 1; font-size: clamp(28px,3.5vw,48px); text-transform: uppercase; }
+.fashion-tabs a:hover, .fashion-tabs a:focus-visible { opacity: 1; transform: translateY(-3px); }
+.fashion-products { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 54px 9.5%; }
+.fashion-item { min-width: 0; }
+.fashion-product-window { position: relative; height: auto; aspect-ratio: 265 / 340; border: 1px solid color-mix(in srgb,var(--fashion-white) 40%,transparent); border-radius: 100px; background: linear-gradient(145deg,color-mix(in srgb,var(--fashion-card) 85%,transparent),color-mix(in srgb,var(--fashion-card) 62%,transparent)); box-shadow: inset 0 0 25px color-mix(in srgb,var(--fashion-white) 10%,transparent); transition: transform .3s, box-shadow .3s; }
+.fashion-price { position: absolute; top: 8%; left: 17%; z-index: 2; border-radius: 999px; padding: 1px 13px; background: var(--fashion-white); color: var(--fashion-button-ink); font-size: clamp(16px,1.7vw,24px); line-height: 1.5; font-weight: 800; }
+.fashion-product-window img { position: absolute; bottom: 8%; left: 4%; width: 92%; height: 68%; object-fit: contain; filter: drop-shadow(0 10px 6px color-mix(in srgb,var(--ink) 22%,transparent)); transition: transform .35s; }
+.fashion-legacy-art { position: absolute; inset: 22% 5% 5%; }
+.fashion-legacy-art .bag-illustration { width: 100%; height: 100%; }
+.fashion-item-details { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 17px 7px 0; }
+.fashion-item-details h2 { font-family: var(--font-sans); font-size: 21px; font-weight: 800; line-height: 1.25; margin: 0; }
+.fashion-item-details p { font-size: 17px; margin: 1px 0 0; opacity: .75; }
+.fashion-buy { flex-shrink: 0; border: 0; border-radius: 999px; padding: 5px 29px; font-size: 17px; font-weight: 800; background: var(--fashion-white); color: var(--fashion-button-ink); transition: transform .2s, box-shadow .2s, background .2s; }
+.fashion-buy:hover { transform: translateY(-3px); box-shadow: var(--fashion-shadow); background: var(--accent-soft); }
+.fashion-buy:active { transform: scale(.96); }
+@media(hover:hover) { .fashion-item:hover .fashion-product-window { transform: translateY(-7px); box-shadow: var(--fashion-shadow); } .fashion-item:hover img { transform: scale(1.05) rotate(-2deg); } }
+.fashion-item:focus-within .fashion-product-window { box-shadow: var(--fashion-shadow); }
+.fashion-dots { display: flex; justify-content: center; gap: 14px; margin-top: 90px; }
+.fashion-dots a { width: 15px; height: 15px; border-radius: 50%; background: var(--fashion-white); opacity: .45; transition: opacity .2s, transform .2s; }
+.fashion-dots a.selected { opacity: 1; }
+.fashion-dots a:hover { opacity: 1; transform: scale(1.25); }
+.fashion-search-status, .fashion-other-title { text-align: center; }
+.fashion-empty { grid-column: 1 / -1; text-align: center; padding: 60px 0; }
+.fashion-empty a { text-decoration: underline; }
+.fashion-bottom-tabs { display: none; }
+@media(min-width:1500px) { .fashion-shell { padding-top: 130px; } }
+@media(max-width:900px) {
+ .fashion-shell { width: 84%; }
+ .fashion-products { gap: 30px 5%; }
+ .fashion-item-details { margin-inline: 0; flex-wrap: wrap; }
+ .fashion-item-details h2 { font-size: 18px; }
+ .fashion-buy { padding-inline: 20px; font-size: 15px; }
+ .fashion-product-window { border-radius: 80px; }
+}
+@media(max-width:600px) {
+ .site-header-fashion .header-inner { width: 90%; height: 80px; }
+ .site-header-fashion .brand-name { font-size: 22px; }
+ .fashion-page { min-height: 100svh; }
+ .fashion-shell { width: 88%; padding-top: 100px; }
+ .fashion-tabs { gap: 8px; margin-bottom: 28px; }
+ .fashion-tabs a { font-size: 15px; }
+ .fashion-tabs a.selected { font-size: 24px; }
+ .fashion-products { grid-template-columns: 1fr; gap: 34px; width: min(100%,300px); margin: auto; }
+ .fashion-item-details { flex-wrap: nowrap; }
+ .fashion-item-details h2 { font-size: 21px; }
+ .fashion-price { font-size: 23px; }
+ .fashion-buy { padding: 6px 28px; font-size: 17px; }
+ .fashion-dots { margin-top: 45px; }
+}
