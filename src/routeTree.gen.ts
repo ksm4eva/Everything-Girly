@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -30,6 +31,11 @@ const SplatRoute = SplatRouteImport.update({
 const CategoriesRoute = CategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsRoute = CollectionsRouteImport.update({
+  id: '/collections',
+  path: '/collections',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsletterRoute = NewsletterRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/categories': typeof CategoriesRoute
+  '/collections': typeof CollectionsRoute
   '/newsletter': typeof NewsletterRoute
   '/offers': typeof OffersRoute
   '/shop': typeof ShopRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/categories': typeof CategoriesRoute
+  '/collections': typeof CollectionsRoute
   '/newsletter': typeof NewsletterRoute
   '/offers': typeof OffersRoute
   '/shop': typeof ShopRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/categories': typeof CategoriesRoute
+  '/collections': typeof CollectionsRoute
   '/newsletter': typeof NewsletterRoute
   '/offers': typeof OffersRoute
   '/shop': typeof ShopRoute
@@ -84,15 +93,30 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/$' | '/categories' | '/newsletter' | '/offers' | '/shop' | '/track'
+    | '/'
+    | '/$'
+    | '/categories'
+    | '/collections'
+    | '/newsletter'
+    | '/offers'
+    | '/shop'
+    | '/track'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/$' | '/categories' | '/newsletter' | '/offers' | '/shop' | '/track'
+    | '/'
+    | '/$'
+    | '/categories'
+    | '/collections'
+    | '/newsletter'
+    | '/offers'
+    | '/shop'
+    | '/track'
   id:
     | '__root__'
     | '/'
     | '/$'
     | '/categories'
+    | '/collections'
     | '/newsletter'
     | '/offers'
     | '/shop'
@@ -103,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   CategoriesRoute: typeof CategoriesRoute
+  CollectionsRoute: typeof CollectionsRoute
   NewsletterRoute: typeof NewsletterRoute
   OffersRoute: typeof OffersRoute
   ShopRoute: typeof ShopRoute
@@ -130,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/categories'
       preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections': {
+      id: '/collections'
+      path: '/collections'
+      fullPath: '/collections'
+      preLoaderRoute: typeof CollectionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/newsletter': {
@@ -167,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   CategoriesRoute: CategoriesRoute,
+  CollectionsRoute: CollectionsRoute,
   NewsletterRoute: NewsletterRoute,
   OffersRoute: OffersRoute,
   ShopRoute: ShopRoute,
